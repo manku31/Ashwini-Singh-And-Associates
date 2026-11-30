@@ -8,9 +8,9 @@ export function Team() {
         <p className="eyebrow mb-6">Our team</p>
         <h2 id="team-h" className="h2">The people behind your numbers</h2>
       </div>
-      <ul data-stagger className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      <ul data-stagger className="flex flex-wrap justify-center gap-6">
         {team.map((m) => (
-          <li key={m.name}>
+          <li key={m.name} className="w-full sm:w-[calc(50%-12px)] lg:w-[calc(25%-18px)]">
             <div className="group flex h-full flex-col items-center rounded border border-navy/10 bg-white px-6 py-8 text-center transition duration-300 ease-out hover:-translate-y-1.5 hover:border-gold/60 hover:shadow-[0_24px_48px_-28px_rgba(15,23,42,0.35)]">
               <span className="team-avatar block">
                 {m.photo ? (

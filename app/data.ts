@@ -168,14 +168,13 @@ export const serviceDetails: Record<string, { intro: string; includes: string[];
   },
 };
 
-/* Placeholders — replace with real photos and roles. Set `photo` to a /images/... path once available. */
+/* `photo` is optional — members without one show their initials. Roles marked as placeholders are still to be confirmed. */
 export const team: { name: string; role: string; photo?: string }[] = [
-  { name: "Santosh Singh", role: "[Role / designation]" },
-  { name: "Lalan Singh", role: "[Role / designation]" },
-  { name: "Prashant Singh", role: "[Role / designation]" },
-  { name: "Anu Singh", role: "[Role / designation]" },
-  { name: "Team Member 5", role: "[Role / designation]" },
-  { name: "Team Member 6", role: "[Role / designation]" },
-  { name: "Team Member 7", role: "[Role / designation]" },
-  { name: "Team Member 8", role: "[Role / designation]" },
+  { name: "Santosh Singh", role: "[Role / designation]", photo: "/images/team-santosh-singh.jpg" },
+  { name: "Lallan Singh", role: "[Role / designation]", photo: "/images/team-lallan-singh.jpg" },
+  { name: "Vandana Singh", role: "[Role / designation]", photo: "/images/team-vandana-singh.jpg" },
+  { name: "Prashant Singh", role: "Marketing Head", photo: "/images/team-prashant-singh.jpg" },
+  { name: "Vibha Singh", role: "HR Head" },
+  { name: "Avinash Singh", role: "Business Development Manager" },
+  { name: "Veer Bhanushali", role: "Admin & Operations Head" },
 ];
