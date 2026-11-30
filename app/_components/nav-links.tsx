@@ -5,6 +5,25 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { nav, services } from "../data";
 
+/** Nav items that open a dropdown on hover/focus. */
+const menus: Record<string, { links: { label: string; href: string }[]; viewAll: string; width: string }> = {
+  "/services": {
+    links: services.map((s) => ({ label: s.title, href: `/services/${s.slug}` })),
+    viewAll: "View all services →",
+    width: "w-[300px]",
+  },
+  "/resources": {
+    links: [
+      { label: "Compliance calendar", href: "/resources/compliance-calendar" },
+      { label: "Income tax calculator", href: "/resources/tax-calculator" },
+      { label: "ROC compliance checklist", href: "/resources/roc-checklist" },
+    ],
+    viewAll: "View all resources →",
+    width: "w-[280px]",
+  },
+};
+
+
 export function isActive(pathname: string, href: string) {
   return href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
 }
@@ -22,8 +41,9 @@ export function NavLinks() {
 
   return (
     <nav aria-label="Primary" className="hidden items-center gap-6 text-[14.5px] font-medium lg:flex xl:gap-10">
-      {nav.map((item) =>
-        item.href === "/services" ? (
+      {nav.map((item) => {
+        const menu = menus[item.href];
+        return menu ? (
           <div key={item.href} className="group relative" onMouseLeave={() => setDismissed(false)}>
             <Link
               href={item.href}
@@ -37,31 +57,31 @@ export function NavLinks() {
               </svg>
             </Link>
             <div
-              className={`absolute left-1/2 top-full z-50 w-[300px] -translate-x-1/2 pt-3 transition duration-200 ${
+              className={`absolute left-1/2 top-full z-50 ${menu.width} -translate-x-1/2 pt-3 transition duration-200 ${
                 dismissed
                   ? "pointer-events-none invisible translate-y-1 opacity-0"
                   : "pointer-events-none invisible translate-y-1 opacity-0 group-focus-within:pointer-events-auto group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:pointer-events-auto group-hover:visible group-hover:translate-y-0 group-hover:opacity-100"
               }`}
             >
               <ul className="overflow-hidden rounded-md border border-navy/10 bg-white py-2 shadow-[0_24px_48px_-24px_rgba(15,23,42,0.35)]">
-                {services.map((s) => (
-                  <li key={s.slug}>
+                {menu.links.map((l) => (
+                  <li key={l.href}>
                     <Link
-                      href={`/services/${s.slug}`}
+                      href={l.href}
                       onClick={close}
                       className="flex items-center justify-between gap-3 px-5 py-2.5 text-[14px] text-navy transition-colors hover:bg-cream hover:text-gold-ink"
                     >
-                      {s.title}
+                      {l.label}
                     </Link>
                   </li>
                 ))}
                 <li className="mt-1 border-t border-navy/10 pt-1">
                   <Link
-                    href="/services"
+                    href={item.href}
                     onClick={close}
                     className="block px-5 py-2.5 text-[13px] font-semibold text-gold-ink hover:bg-cream"
                   >
-                    View all services →
+                    {menu.viewAll}
                   </Link>
                 </li>
               </ul>
@@ -76,8 +96,8 @@ export function NavLinks() {
           >
             {item.label}
           </Link>
-        ),
-      )}
+        );
+      })}
     </nav>
   );
 }
