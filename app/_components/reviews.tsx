@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { SHOW_SAMPLE_LABEL, reviews } from "../data";
+import { getGoogleReviews } from "@/lib/google-reviews";
 import { Marquee } from "./marquee";
 import { NewsletterForm } from "./newsletter-form";
 
@@ -19,7 +20,16 @@ function Avatar({ name, tone }: { name: string; tone: keyof typeof tones }) {
   );
 }
 
-export function Reviews() {
+const GOOGLE_MAPS_URL = "https://maps.app.goo.gl/QDKitZPBPtDkFuzT7";
+const toneOrder = ["navy", "gold", "sand"] as const;
+
+export async function Reviews() {
+  const google = await getGoogleReviews();
+  const isLive = google !== null;
+  const items = isLive
+    ? google.reviews.map((r, i) => ({ ...r, tone: toneOrder[i % 3] }))
+    : reviews.map((r) => ({ ...r, rating: 5 }));
+
   return (
     <section aria-labelledby="reviews-h" className="overflow-hidden py-16 sm:py-24 lg:py-32">
       <div className="wrap mb-10 flex flex-wrap items-end justify-between gap-8">
@@ -32,22 +42,25 @@ export function Reviews() {
             What businesses, professionals and NRIs say about working with us.
           </p>
         </div>
-        <div className="flex items-center gap-4 rounded-lg border border-navy/10 bg-white px-6 py-4">
-          <span className="font-serif text-4xl font-bold leading-none">[4.x]</span>
+        <a href={GOOGLE_MAPS_URL} target="_blank" rel="noopener noreferrer" className="flex items-center gap-4 rounded-lg border border-navy/10 bg-white px-6 py-4">
+          <span className="font-serif text-4xl font-bold leading-none">{isLive ? google.rating.toFixed(1) : "[4.x]"}</span>
           <span className="flex flex-col gap-1 text-[13px] text-slate-body">
             <span aria-hidden="true" className="tracking-widest text-gold">★★★★★</span>
-            <span>on Google Reviews · [n] reviews</span>
+            <span>on Google Reviews · {isLive ? google.count : "[n]"} reviews</span>
           </span>
-        </div>
+        </a>
       </div>
 
       {/* Auto-drifts right → left; drag, swipe, trackpad, arrows and arrow keys also work. */}
       <Marquee label="Client reviews">
-        {reviews.map((r) => (
-          <li key={r.name} className="card flex w-[300px] shrink-0 flex-col gap-5 rounded-xl border border-navy/10 bg-white p-7 sm:w-[370px] sm:p-8">
+        {items.map((r) => (
+          <li key={r.name + r.quote.slice(0, 12)} className="card flex w-[300px] shrink-0 flex-col gap-5 rounded-xl border border-navy/10 bg-white p-7 sm:w-[370px] sm:p-8">
             <div className="flex items-center justify-between">
-              <span aria-label="5 out of 5 stars" role="img" className="tracking-widest text-gold">★★★★★</span>
-              {SHOW_SAMPLE_LABEL && (
+              <span aria-label={`${r.rating} out of 5 stars`} role="img" className="tracking-widest text-gold">
+                {"★".repeat(r.rating)}
+                <span className="text-navy/20">{"★".repeat(5 - r.rating)}</span>
+              </span>
+              {!isLive && SHOW_SAMPLE_LABEL && (
                 <span className="rounded-full bg-sand px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-gold-ink">Sample review</span>
               )}
             </div>

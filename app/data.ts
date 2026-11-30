@@ -85,9 +85,9 @@ export const process = [
 ];
 
 export const resources = [
-  { tag: "GST", kind: "GST · GUIDE", title: "Your GST compliance calendar, month by month", text: "Returns, due dates and the reconciliations to run before each one.", tone: "navy" },
-  { tag: "ITR", kind: "INCOME TAX · EXPLAINER", title: "Old vs new tax regime: how to choose this year", text: "A side-by-side look at deductions, slabs and who benefits from each.", tone: "sand" },
-  { tag: "ROC", kind: "STARTUPS · CHECKLIST", title: "First-year compliance checklist for new companies", text: "Everything a newly incorporated company must file in year one.", tone: "gold" },
+  { href: "/resources/compliance-calendar", tag: "CAL", kind: "COMPLIANCE · CALENDAR", title: "Your compliance calendar, month by month", text: "GST, TDS, income tax, PF, ESIC, ROC and professional tax due dates — filter by category and month, add to your calendar.", cta: "Open calendar", tone: "navy" },
+  { href: "/resources/tax-calculator", tag: "ITR", kind: "INCOME TAX · CALCULATOR", title: "Income tax calculator: old vs new regime", text: "Enter your income and deductions to see tax under both regimes and which one saves you more.", cta: "Open calculator", tone: "sand" },
+  { href: "/resources/roc-checklist", tag: "ROC", kind: "COMPANY LAW · CHECKLIST", title: "ROC annual compliance checklist & calendar — Private Limited Company", text: "Every annual MCA filing with due dates worked out from your AGM date, plus late-fee exposure.", cta: "Open checklist", tone: "gold" },
 ] as const;
 
 export const faqs = [

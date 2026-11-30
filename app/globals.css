@@ -344,3 +344,8 @@ html { scroll-padding-top: 96px; }
   50% { transform: translate3d(0, -9px, 0) rotate(0.6deg); }
 }
 .float-badge { animation: badge-float 6s ease-in-out infinite; will-change: transform; }
+
+@media print {
+  header, footer, .no-print, nav[aria-label="Breadcrumb"] { display: none !important; }
+  body { background: #fff; }
+}

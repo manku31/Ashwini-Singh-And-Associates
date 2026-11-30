@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { faqs, resources } from "../data";
 
 const tones = {
@@ -19,7 +20,7 @@ export function Articles({ heading = true }: { heading?: boolean }) {
       )}
       <div data-stagger className="grid gap-8 md:grid-cols-3">
         {resources.map((r) => (
-          <article key={r.title} className="thumb-wrap flex flex-col gap-[18px]">
+          <Link key={r.title} href={r.href} className="thumb-wrap group flex flex-col gap-[18px]">
             <div aria-hidden="true" className={`relative h-60 overflow-hidden rounded-md ${tones[r.tone].bg}`}>
               <div className="thumb absolute inset-0">
                 {r.tone === "navy" && <div className="grid-dark absolute inset-0" />}
@@ -30,7 +31,8 @@ export function Articles({ heading = true }: { heading?: boolean }) {
             <span className="text-xs font-semibold tracking-[0.18em] text-gold-ink">{r.kind}</span>
             <h3 className="text-[21px] font-bold leading-snug">{r.title}</h3>
             <p className="text-[15px] leading-relaxed text-slate-body">{r.text}</p>
-          </article>
+            <span className="mt-auto text-sm font-bold text-gold-ink group-hover:underline">{r.cta} →</span>
+          </Link>
         ))}
       </div>
     </section>
