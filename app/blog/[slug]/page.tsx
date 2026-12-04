@@ -7,6 +7,7 @@ import { PageHero } from "../../_components/page-hero";
 import { CtaBand } from "../../_components/reviews";
 import { IMG_TOKEN, placedImages } from "@/lib/blog-content";
 import { getAllPosts } from "@/lib/posts";
+import { absUrl, breadcrumbLd, jsonLdHtml, siteUrl } from "@/lib/seo";
 import { blogPosts } from "../data";
 import { ArticleImages } from "../article-images";
 import { ArticleToc } from "../article-toc";
@@ -32,6 +33,8 @@ export async function generateMetadata({
       title: p.title,
       description: p.excerpt,
       url: `/blog/${p.slug}`,
+      siteName: "Ashwini Singh and Associates",
+      locale: "en_IN",
       publishedTime: p.date,
       authors: [p.author],
       section: p.category,
@@ -91,8 +94,31 @@ async function PostContent({ params }: { params: Params }) {
     year: "numeric",
   });
 
+  const ld = [
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      headline: post.title,
+      description: post.excerpt,
+      articleSection: post.category,
+      datePublished: post.date,
+      dateModified: post.date,
+      inLanguage: "en-IN",
+      url: absUrl(`/blog/${post.slug}`),
+      mainEntityOfPage: absUrl(`/blog/${post.slug}`),
+      image: absUrl(`/blog/${post.slug}/opengraph-image`),
+      author: { "@type": "Person", name: post.author },
+      publisher: { "@id": `${siteUrl}/#firm` },
+    },
+    breadcrumbLd([
+      { name: "Blog", path: "/blog" },
+      { name: post.title, path: `/blog/${post.slug}` },
+    ]),
+  ];
+
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdHtml(ld)} />
       <ViewTracker slug={post.slug} />
       <PageHero
         eyebrow={post.category}

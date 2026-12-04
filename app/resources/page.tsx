@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { PageHero } from "../_components/page-hero";
 import { Articles, Faqs } from "../_components/resources";
 import { CtaBand } from "../_components/reviews";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Resources",
-  description: "Guides, explainers and answers to common questions on tax, GST and company compliance.",
-};
+  description:
+    "Free tools and guides on tax, GST and company compliance: a compliance calendar, an income tax calculator and an ROC checklist.",
+  path: "/resources",
+});
 
 export default function ResourcesPage() {
   return (

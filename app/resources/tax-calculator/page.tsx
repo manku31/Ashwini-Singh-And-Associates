@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { PageHero } from "../../_components/page-hero";
 import { TaxCalculator } from "../../_components/tax-calculator";
 import { CtaBand } from "../../_components/reviews";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Income Tax Calculator — Old vs New Regime",
-  description: "Compare your income tax under the old and new regimes for FY 2026-27 and see which one saves you more.",
-};
+  description:
+    "Compare your income tax under the old and new regimes for FY 2026-27 and see which one saves you more.",
+  path: "/resources/tax-calculator",
+});
 
 export default function Page() {
   return (

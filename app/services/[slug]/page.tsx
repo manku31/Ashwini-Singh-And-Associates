@@ -6,6 +6,7 @@ import { PageHero } from "../../_components/page-hero";
 import { Process } from "../../_components/process";
 import { CtaBand } from "../../_components/reviews";
 import { serviceDetails, services } from "../../data";
+import { absUrl, breadcrumbLd, jsonLdHtml, pageMeta, siteUrl } from "@/lib/seo";
 
 export function generateStaticParams() {
   return services.map((s) => ({ slug: s.slug }));
@@ -14,7 +15,12 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/services/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const s = services.find((x) => x.slug === slug);
-  return s ? { title: s.title, description: s.text } : {};
+  if (!s) return {};
+  return pageMeta({
+    title: `${s.title} Services in Thane`,
+    description: `${s.text} ${s.points.join(", ")} — by Ashwini Singh and Associates, Chartered Accountants.`,
+    path: `/services/${s.slug}`,
+  });
 }
 
 type Params = PageProps<"/services/[slug]">["params"];
@@ -64,8 +70,35 @@ async function ServiceContent({ params }: { params: Params }) {
 
   const others = services.filter((s) => s.slug !== slug);
 
+  const ld = [
+    {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      name: service.title,
+      serviceType: service.title,
+      description: detail.intro,
+      url: absUrl(`/services/${service.slug}`),
+      provider: { "@id": `${siteUrl}/#firm` },
+      areaServed: { "@type": "Country", name: "India" },
+      audience: detail.whoFor.map((a) => ({ "@type": "Audience", audienceType: a })),
+      hasOfferCatalog: {
+        "@type": "OfferCatalog",
+        name: service.title,
+        itemListElement: detail.includes.map((i) => ({
+          "@type": "Offer",
+          itemOffered: { "@type": "Service", name: i },
+        })),
+      },
+    },
+    breadcrumbLd([
+      { name: "Services", path: "/services" },
+      { name: service.title, path: `/services/${service.slug}` },
+    ]),
+  ];
+
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdHtml(ld)} />
       <PageHero
         eyebrow="Service"
         title={service.title}

@@ -1,13 +1,16 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { PageHero } from "../_components/page-hero";
 import { Pillars } from "../_components/pillars";
 import { CtaBand } from "../_components/reviews";
 import { Services } from "../_components/services";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Services",
-  description: "Audit, tax, GST, company law, corporate finance and Virtual CFO services under one roof.",
-};
+  description:
+    "Audit, income tax, GST, company law, corporate finance and Virtual CFO services from one Chartered Accountancy firm in Thane, for clients across India.",
+  path: "/services",
+});
 
 export default function ServicesPage() {
   return (

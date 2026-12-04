@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { PageHero } from "../../_components/page-hero";
 import { ComplianceCalendar } from "../../_components/compliance-calendar";
 import { CtaBand } from "../../_components/reviews";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Compliance Calendar FY 2026-27",
-  description: "GST, TDS, income tax, PF, ESIC, ROC and professional tax due dates for FY 2026-27 — filter by category and month, add to your calendar.",
-};
+  description:
+    "GST, TDS, income tax, PF, ESIC, ROC and professional tax due dates for FY 2026-27 — filter by category and month, add to your calendar.",
+  path: "/resources/compliance-calendar",
+});
 
 export default function Page() {
   return (
