@@ -13,7 +13,7 @@ export const stats = [
   { value: "98.85", suffix: "%", label: "Client Retention" },
 ];
 
-export const clientele = ["Startups", "MSMEs", "Corporates", "Professionals", "NRIs", "Builder & NGOs"];
+export const clientele = ["Startups", "MSMEs", "Corporates", "Professionals", "NRIs", "Builder"];
 
 export const values = [
   { n: "01", title: "Integrity first", text: "Independent, ethical advice, always within ICAI standards." },
@@ -131,7 +131,6 @@ export const reviews = [
   { name: "Imran Sheikh", meta: "Director, trading firm · Thane", tone: "sand", quote: "Responsive, patient and thorough. Every query got a clear answer, and our TDS returns are now filed on time, every quarter." },
   { name: "Priya Nair", meta: "Co-founder, SaaS startup · Bengaluru", tone: "navy", quote: "The monthly MIS gave us numbers we could actually use. It made our investor conversations far easier and our planning much sharper." },
   { name: "Arjun Mehta", meta: "NRI client · Dubai", tone: "gold", quote: "Handling Indian tax from abroad felt daunting. They managed the paperwork end to end and kept me informed at every step." },
-  { name: "Sunita Deshmukh", meta: "Trustee, NGO · Mumbai", tone: "sand", quote: "Our trust's accounts and compliance were scattered. They organised the records, handled the filings and made our audit smooth." },
 ] as const;
 
 /** Longer copy for each /services/[slug] page. Written for this site — review before publishing. */

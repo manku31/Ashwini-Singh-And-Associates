@@ -1,1 +1,23 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" role="img" aria-label="ROC"><rect width="1200" height="750" fill="#f6f2ea"/><g fill="none" stroke="#0f172a" stroke-opacity=".18" stroke-width="2"><path d="M0 150h1200M0 300h1200M0 450h1200M0 600h1200M200 0v750M400 0v750M600 0v750M800 0v750M1000 0v750"/></g><circle cx="980" cy="640" r="260" fill="#0f172a" fill-opacity=".14"/><circle cx="1080" cy="140" r="90" fill="#0f172a" fill-opacity=".1"/><text x="80" y="640" font-family="Georgia,serif" font-style="italic" font-size="190" fill="#0f172a">ROC</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" role="img" aria-label="Startup checklist">
+<defs>
+<radialGradient id="glow" cx="0.72" cy="0.45" r="0.6"><stop offset="0" stop-color="#d9c08a" stop-opacity=".22"/><stop offset="1" stop-color="#d9c08a" stop-opacity="0"/></radialGradient>
+<linearGradient id="paper" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fdfbf7"/><stop offset="1" stop-color="#f6f2ea"/></linearGradient>
+<linearGradient id="goldg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9c08a"/><stop offset="1" stop-color="#b4975a"/></linearGradient>
+<filter id="sh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#000" flood-opacity=".45"/></filter>
+</defs>
+<rect width="1200" height="750" fill="#0f172a"/>
+<rect width="1200" height="750" fill="url(#glow)"/>
+<g stroke="#d9c08a" stroke-opacity=".07" stroke-width="1.5"><path d="M0 125h1200M0 250h1200M0 375h1200M0 500h1200M0 625h1200M150 0v750M300 0v750M450 0v750M600 0v750M750 0v750M900 0v750M1050 0v750"/></g>
+<g fill="#d9c08a" fill-opacity=".35"><circle cx="110" cy="170" r="4"/><circle cx="1080" cy="600" r="5"/><circle cx="1010" cy="140" r="3"/><circle cx="190" cy="590" r="3"/></g>
+<text x="80" y="640" font-family="Georgia,'Times New Roman',serif" font-style="italic" font-size="34" fill="#d9c08a" fill-opacity=".55">Startup checklist</text>
+
+<g filter="url(#sh)"><rect x="460" y="160" width="340" height="450" rx="22" fill="#8c7240"/><rect x="480" y="190" width="300" height="400" rx="10" fill="url(#paper)"/></g>
+<rect x="565" y="140" width="130" height="50" rx="14" fill="#334155"/><circle cx="630" cy="152" r="9" fill="#0f172a"/>
+<circle cx="520" cy="255" r="18" fill="#b4975a"/><path d="M511.9 255l5.76 5.76 10.799999999999999-11.16" fill="none" stroke="#0f172a" stroke-width="4.0" stroke-linecap="round" stroke-linejoin="round"/><text x="556" y="263" font-family="'Helvetica Neue',Arial,sans-serif" font-size="24" fill="#0f172a">PAN &amp; TAN</text><circle cx="520" cy="319" r="18" fill="#b4975a"/><path d="M511.9 319l5.76 5.76 10.799999999999999-11.16" fill="none" stroke="#0f172a" stroke-width="4.0" stroke-linecap="round" stroke-linejoin="round"/><text x="556" y="327" font-family="'Helvetica Neue',Arial,sans-serif" font-size="24" fill="#0f172a">GST registration</text><circle cx="520" cy="383" r="18" fill="#b4975a"/><path d="M511.9 383l5.76 5.76 10.799999999999999-11.16" fill="none" stroke="#0f172a" stroke-width="4.0" stroke-linecap="round" stroke-linejoin="round"/><text x="556" y="391" font-family="'Helvetica Neue',Arial,sans-serif" font-size="24" fill="#0f172a">Bank account</text><circle cx="520" cy="447" r="18" fill="none" stroke="#b4975a" stroke-width="4"/><text x="556" y="455" font-family="'Helvetica Neue',Arial,sans-serif" font-size="24" fill="#0f172a">INC-20A</text><circle cx="520" cy="511" r="18" fill="none" stroke="#b4975a" stroke-width="4"/><text x="556" y="519" font-family="'Helvetica Neue',Arial,sans-serif" font-size="24" fill="#0f172a">First board meeting</text>
+<g transform="translate(930 360) rotate(35)" filter="url(#sh)">
+<path d="M0-130c46 40 54 120 34 190H-34c-20-70-12-150 34-190z" fill="#fdfbf7"/>
+<path d="M0-130c18 16 30 36 36 58H-36c6-22 18-42 36-58z" fill="#b4975a"/>
+<circle cy="-10" r="20" fill="#1e293b" stroke="#b4975a" stroke-width="6"/>
+<path d="M-34 20l-36 50 40-10zM34 20l36 50-40-10z" fill="#b4975a"/>
+<path d="M-20 64h40l-20 70z" fill="#d9c08a"/></g>
+</svg>

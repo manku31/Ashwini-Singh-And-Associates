@@ -1,1 +1,26 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" role="img" aria-label="NRI"><rect width="1200" height="750" fill="#ede5d6"/><g fill="none" stroke="#0f172a" stroke-opacity=".18" stroke-width="2"><path d="M0 150h1200M0 300h1200M0 450h1200M0 600h1200M200 0v750M400 0v750M600 0v750M800 0v750M1000 0v750"/></g><circle cx="980" cy="640" r="260" fill="#0f172a" fill-opacity=".14"/><circle cx="1080" cy="140" r="90" fill="#0f172a" fill-opacity=".1"/><text x="80" y="640" font-family="Georgia,serif" font-style="italic" font-size="190" fill="#0f172a">NRI</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" role="img" aria-label="NRI taxation">
+<defs>
+<radialGradient id="glow" cx="0.72" cy="0.45" r="0.6"><stop offset="0" stop-color="#d9c08a" stop-opacity=".22"/><stop offset="1" stop-color="#d9c08a" stop-opacity="0"/></radialGradient>
+<linearGradient id="paper" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fdfbf7"/><stop offset="1" stop-color="#f6f2ea"/></linearGradient>
+<linearGradient id="goldg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9c08a"/><stop offset="1" stop-color="#b4975a"/></linearGradient>
+<filter id="sh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#000" flood-opacity=".45"/></filter>
+</defs>
+<rect width="1200" height="750" fill="#0f172a"/>
+<rect width="1200" height="750" fill="url(#glow)"/>
+<g stroke="#d9c08a" stroke-opacity=".07" stroke-width="1.5"><path d="M0 125h1200M0 250h1200M0 375h1200M0 500h1200M0 625h1200M150 0v750M300 0v750M450 0v750M600 0v750M750 0v750M900 0v750M1050 0v750"/></g>
+<g fill="#d9c08a" fill-opacity=".35"><circle cx="110" cy="170" r="4"/><circle cx="1080" cy="600" r="5"/><circle cx="1010" cy="140" r="3"/><circle cx="190" cy="590" r="3"/></g>
+<text x="80" y="640" font-family="Georgia,'Times New Roman',serif" font-style="italic" font-size="34" fill="#d9c08a" fill-opacity=".55">NRI taxation</text>
+
+<g filter="url(#sh)"><circle cx="700" cy="370" r="210" fill="#1e293b" stroke="#b4975a" stroke-width="5"/></g>
+<g fill="none" stroke="#d9c08a" stroke-opacity=".35" stroke-width="3">
+<ellipse cx="700" cy="370" rx="90" ry="210"/><ellipse cx="700" cy="370" rx="165" ry="210"/><path d="M700 160v420M490 370h420M512 280h376M512 460h376"/></g>
+<path d="M610 250c40-20 90-10 110 20s-10 60 10 90 60 20 50 60-60 50-90 30-20-60-50-80-60-10-60-50 0-55 30-70z" fill="#b4975a" fill-opacity=".55"/>
+<path d="M540 300C620 140 860 150 900 300" fill="none" stroke="#fdfbf7" stroke-width="4" stroke-dasharray="10 10"/>
+<circle cx="540" cy="300" r="12" fill="#fdfbf7"/><circle cx="900" cy="300" r="14" fill="#b4975a" stroke="#fdfbf7" stroke-width="4"/>
+<g transform="translate(730 186) rotate(18)"><path d="M-34 0h68l12-6-12-6H-34zM-6-6l-18-22h12l26 22zM-6 6l-18 22h12l26-22zM-34-6l-10-12h8l12 12zM-34 6l-10 12h8l12-12z" fill="#fdfbf7"/></g>
+<g transform="rotate(-10 380 430)" filter="url(#sh)"><rect x="290" y="300" width="190" height="270" rx="14" fill="#8c7240"/>
+<circle cx="385" cy="420" r="46" fill="none" stroke="#d9c08a" stroke-width="4"/><path d="M339 420h92M385 374v92" stroke="#d9c08a" stroke-width="3"/>
+<ellipse cx="385" cy="420" rx="22" ry="46" fill="none" stroke="#d9c08a" stroke-width="3"/>
+<text x="385" y="352" text-anchor="middle" font-family="'Helvetica Neue',Arial,sans-serif" font-weight="700" font-size="20" letter-spacing="4" fill="#d9c08a">PASSPORT</text>
+<rect x="330" y="510" width="110" height="10" rx="5" fill="#d9c08a" fill-opacity=".6"/></g>
+</svg>
