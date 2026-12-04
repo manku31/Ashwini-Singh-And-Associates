@@ -9,8 +9,8 @@ export const nav = [
 
 export const stats = [
   { value: "8", suffix: "+", label: "Years of Trust" },
-  { value: "500", suffix: "+", label: "Clients Served" },
-  { value: "99", suffix: "%", label: "Client Retention" },
+  { value: "504", suffix: "+", label: "Clients Served" },
+  { value: "98.85", suffix: "%", label: "Client Retention" },
 ];
 
 export const clientele = ["Startups", "MSMEs", "Corporates", "Professionals", "NRIs", "Builder & NGOs"];
