@@ -33,7 +33,7 @@ async function fetchPlace(): Promise<GoogleReviewsData> {
   const key = process.env.GOOGLE_PLACES_API_KEY!;
   const placeId = process.env.GOOGLE_PLACE_ID!;
 
-  const res = await fetch(`https://places.googleapis.com/v3/places/${placeId}`, {
+  const res = await fetch(`https://places.googleapis.com/v1/places/${placeId}`, {
     headers: {
       "X-Goog-Api-Key": key,
       "X-Goog-FieldMask": "rating,userRatingCount,reviews",
