@@ -170,11 +170,12 @@ export const serviceDetails: Record<string, { intro: string; includes: string[];
 
 /* `photo` is optional — members without one show their initials. Roles marked as placeholders are still to be confirmed. */
 export const team: { name: string; role: string; photo?: string }[] = [
-  { name: "Santosh Singh", role: "[Role / designation]", photo: "/images/team-santosh-singh.jpg" },
-  { name: "Lallan Singh", role: "[Role / designation]", photo: "/images/team-lallan-singh.jpg" },
-  { name: "Vandana Singh", role: "[Role / designation]", photo: "/images/team-vandana-singh.jpg" },
+  { name: "Ashwini Santosh Singh", role: "Founder-Proprietor", photo: "/images/founder-portrait.jpg" },
+  { name: "Santosh Singh", role: "Senior Manager", photo: "/images/team-santosh-singh.jpg" },
+  { name: "Lallan Singh", role: "Senior Manager", photo: "/images/team-lallan-singh.jpg" },
+  { name: "Vandana Singh", role: "Manager", photo: "/images/team-vandana-singh.jpg" },
   { name: "Prashant Singh", role: "Marketing Head", photo: "/images/team-prashant-singh.jpg" },
   { name: "Vibha Singh", role: "HR Head" },
-  { name: "Avinash Singh", role: "Business Development Manager" },
-  { name: "Veer Bhanushali", role: "Admin & Operations Head" },
+  { name: "Avinash Singh", role: "Business Development Manager", photo: "/images/team-avinash-singh.jpg" },
+  { name: "Veer Bhanushali", role: "Admin & Operations Head", photo: "/images/team-veer-bhanushali.jpg" },
 ];
