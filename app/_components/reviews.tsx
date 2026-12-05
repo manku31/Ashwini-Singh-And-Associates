@@ -4,24 +4,8 @@ import { getGoogleReviews } from "@/lib/google-reviews";
 import { firm } from "@/lib/seo";
 import { publishedReviews } from "@/lib/store";
 import { Marquee } from "./marquee";
-import { ReviewQuote } from "./review-quote";
+import { ReviewCard } from "./review-card";
 import { NewsletterForm } from "./newsletter-form";
-
-const tones = {
-  navy: "bg-navy text-gold-light",
-  gold: "bg-gold-deep text-white",
-  sand: "bg-[#ede5d6] text-navy border border-gold/40",
-} as const;
-
-/** Initials avatar — a neutral stand-in until real client photos (with permission) are available. */
-function Avatar({ name, tone }: { name: string; tone: keyof typeof tones }) {
-  const initials = name.split(" ").map((w) => w[0]).slice(0, 2).join("");
-  return (
-    <span aria-hidden="true" className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full font-serif text-base font-semibold ${tones[tone]}`}>
-      {initials}
-    </span>
-  );
-}
 
 const toneOrder = ["navy", "gold", "sand"] as const;
 
@@ -67,25 +51,7 @@ export async function Reviews() {
       {/* Auto-drifts right → left; drag, swipe, trackpad, arrows and arrow keys also work. */}
       <Marquee label="Client reviews">
         {items.map((r, i) => (
-          <li key={i} className="card flex w-[300px] shrink-0 flex-col gap-5 rounded-xl border border-navy/10 bg-white p-7 sm:w-[370px] sm:p-8">
-            <div className="flex items-center justify-between">
-              <span aria-label={`${r.rating} out of 5 stars`} role="img" className="tracking-widest text-gold">
-                {"★".repeat(r.rating)}
-                <span className="text-navy/20">{"★".repeat(5 - r.rating)}</span>
-              </span>
-              {!isLive && SHOW_SAMPLE_LABEL && (
-                <span className="rounded-full bg-sand px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-gold-ink">Sample review</span>
-              )}
-            </div>
-            <ReviewQuote quote={r.quote} name={r.name} meta={r.meta} rating={r.rating} />
-            <div className="mt-auto flex items-center gap-3 border-t border-navy/10 pt-5">
-              <Avatar name={r.name} tone={r.tone} />
-              <span className="flex flex-col gap-0.5">
-                <cite className="text-sm font-bold not-italic">{r.name}</cite>
-                <span className="text-[13px] text-slate-body">{r.meta}</span>
-              </span>
-            </div>
-          </li>
+          <ReviewCard key={i} review={r} sample={!isLive && SHOW_SAMPLE_LABEL} />
         ))}
       </Marquee>
     </section>
