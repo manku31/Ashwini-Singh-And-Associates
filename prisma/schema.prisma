@@ -41,3 +41,14 @@ model View {
   slug  String @id
   count Int    @default(0)
 }
+
+model Review {
+  id        String   @id @default(uuid())
+  name      String
+  meta      String   @default("")
+  rating    Int
+  text      String
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+}

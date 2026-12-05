@@ -8,6 +8,7 @@ const tabs = [
   { href: "/admin/blogs", label: "Blog views" },
   { href: "/admin/requests", label: "Requests" },
   { href: "/admin/subscribers", label: "Subscribers" },
+  { href: "/admin/reviews", label: "Reviews" },
 ];
 
 // Per-request, session-gated admin page: opt out of instant-navigation validation.

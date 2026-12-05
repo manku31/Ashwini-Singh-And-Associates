@@ -1,6 +1,6 @@
 import "server-only";
 import { requireAdmin } from "./session";
-import { storedRequests, storedSubscribers, storedViews } from "./store";
+import { storedRequests, storedReviews, storedSubscribers, storedViews } from "./store";
 
 // Every admin read is authorised here, so a page can't forget the check.
 export async function adminRequests() {
@@ -14,4 +14,8 @@ export async function adminSubscribers() {
 export async function adminViews() {
   await requireAdmin();
   return storedViews();
+}
+export async function adminReviews() {
+  await requireAdmin();
+  return storedReviews();
 }

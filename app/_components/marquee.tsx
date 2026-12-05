@@ -70,6 +70,7 @@ export function Marquee({ children, speed = 36, label }: { children: React.React
     // ----- pointer: drag / swipe
     const onDown = (e: PointerEvent) => {
       if (e.pointerType === "mouse" && e.button !== 0) return;
+      if ((e.target as Element).closest("button, a")) return; // controls inside a card handle their own clicks
       st.drag = true;
       st.v = 0;
       st.goal = 0;

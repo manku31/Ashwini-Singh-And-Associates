@@ -1,4 +1,5 @@
 import "server-only";
+import { cacheLife, cacheTag } from "next/cache";
 import { db } from "./db";
 
 /** Data lives in Neon Postgres via Prisma (see prisma/schema.prisma). */
@@ -73,3 +74,29 @@ export const addSubscriber = async (email: string) => {
   const { count } = await db.subscriber.createMany({ data: [{ email }], skipDuplicates: true });
   return count > 0;
 };
+
+export type Review = { id: string; name: string; meta: string; rating: number; text: string; createdAt: string };
+export type ReviewInput = Pick<Review, "name" | "meta" | "rating" | "text">;
+
+/** Cache tag for the public reviews list; bust it after any review change. */
+export const REVIEWS_TAG = "reviews";
+
+export const storedReviews = async (): Promise<Review[]> =>
+  (await db.review.findMany({ orderBy: { createdAt: "desc" } })).map((r) => ({
+    ...r,
+    createdAt: r.createdAt.toISOString(),
+  }));
+
+/** Public, cached copy of the reviews for the homepage. */
+export async function publishedReviews() {
+  "use cache";
+  cacheLife("max");
+  cacheTag(REVIEWS_TAG);
+  return storedReviews();
+}
+
+export const addReview = (r: ReviewInput) => db.review.create({ data: r });
+
+export const patchReview = (id: string, r: ReviewInput) => db.review.updateMany({ where: { id }, data: r });
+
+export const removeReview = (id: string) => db.review.deleteMany({ where: { id } });

@@ -1,7 +1,9 @@
 import Link from "next/link";
 import { SHOW_SAMPLE_LABEL, reviews } from "../data";
 import { getGoogleReviews } from "@/lib/google-reviews";
+import { publishedReviews } from "@/lib/store";
 import { Marquee } from "./marquee";
+import { ReviewQuote } from "./review-quote";
 import { NewsletterForm } from "./newsletter-form";
 
 const tones = {
@@ -24,11 +26,22 @@ const GOOGLE_MAPS_URL = "https://maps.app.goo.gl/QDKitZPBPtDkFuzT7";
 const toneOrder = ["navy", "gold", "sand"] as const;
 
 export async function Reviews() {
-  const google = await getGoogleReviews();
-  const isLive = google !== null;
+  const [google, own] = await Promise.all([getGoogleReviews(), publishedReviews()]);
+  // Reviews added in the admin panel come first, then live Google reviews; samples only if there are neither.
+  const real = [
+    ...own.map((r) => ({ name: r.name, meta: r.meta, quote: r.text, rating: r.rating })),
+    ...(google?.reviews ?? []),
+  ];
+  const isLive = real.length > 0;
   const items = isLive
-    ? google.reviews.map((r, i) => ({ ...r, tone: toneOrder[i % 3] }))
+    ? real.map((r, i) => ({ ...r, tone: toneOrder[i % 3] }))
     : reviews.map((r) => ({ ...r, rating: 5 }));
+  // Headline score: Google's overall rating when available, otherwise the average of our own reviews.
+  const score = google
+    ? { rating: google.rating, count: google.count, label: "on Google Reviews" }
+    : own.length > 0
+      ? { rating: own.reduce((n, r) => n + r.rating, 0) / own.length, count: own.length, label: "from our clients" }
+      : null;
 
   return (
     <section aria-labelledby="reviews-h" className="overflow-hidden py-16 sm:py-24 lg:py-32">
@@ -43,18 +56,18 @@ export async function Reviews() {
           </p>
         </div>
         <a href={GOOGLE_MAPS_URL} target="_blank" rel="noopener noreferrer" className="flex items-center gap-4 rounded-lg border border-navy/10 bg-white px-6 py-4">
-          <span className="font-serif text-4xl font-bold leading-none">{isLive ? google.rating.toFixed(1) : "[4.x]"}</span>
+          <span className="font-serif text-4xl font-bold leading-none">{score ? score.rating.toFixed(1) : "[4.x]"}</span>
           <span className="flex flex-col gap-1 text-[13px] text-slate-body">
             <span aria-hidden="true" className="tracking-widest text-gold">★★★★★</span>
-            <span>on Google Reviews · {isLive ? google.count : "[n]"} reviews</span>
+            <span>{score ? score.label : "on Google Reviews"} · {score ? score.count : "[n]"} review{score?.count === 1 ? "" : "s"}</span>
           </span>
         </a>
       </div>
 
       {/* Auto-drifts right → left; drag, swipe, trackpad, arrows and arrow keys also work. */}
       <Marquee label="Client reviews">
-        {items.map((r) => (
-          <li key={r.name + r.quote.slice(0, 12)} className="card flex w-[300px] shrink-0 flex-col gap-5 rounded-xl border border-navy/10 bg-white p-7 sm:w-[370px] sm:p-8">
+        {items.map((r, i) => (
+          <li key={i} className="card flex w-[300px] shrink-0 flex-col gap-5 rounded-xl border border-navy/10 bg-white p-7 sm:w-[370px] sm:p-8">
             <div className="flex items-center justify-between">
               <span aria-label={`${r.rating} out of 5 stars`} role="img" className="tracking-widest text-gold">
                 {"★".repeat(r.rating)}
@@ -64,7 +77,7 @@ export async function Reviews() {
                 <span className="rounded-full bg-sand px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-gold-ink">Sample review</span>
               )}
             </div>
-            <blockquote className="text-[16px] leading-relaxed text-slate-body">“{r.quote}”</blockquote>
+            <ReviewQuote quote={r.quote} name={r.name} meta={r.meta} rating={r.rating} />
             <div className="mt-auto flex items-center gap-3 border-t border-navy/10 pt-5">
               <Avatar name={r.name} tone={r.tone} />
               <span className="flex flex-col gap-0.5">
