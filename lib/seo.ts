@@ -16,7 +16,7 @@ export const firm = {
   legalType: "Chartered Accountants",
   phone: "+91-90221-10077",
   email: "info@caashwinissingh.com",
-  mapsUrl: "https://maps.app.goo.gl/QDKitZPBPtDkFuzT7",
+  mapsUrl: "https://maps.app.goo.gl/2zCDq7TixMmkmHZ38",
   defaultImage: "/images/about-office.jpg",
   address: {
     streetAddress: "3, Asha Co.Op. Housing Society, Charai, Thane West",

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { SHOW_SAMPLE_LABEL, reviews } from "../data";
 import { getGoogleReviews } from "@/lib/google-reviews";
+import { firm } from "@/lib/seo";
 import { publishedReviews } from "@/lib/store";
 import { Marquee } from "./marquee";
 import { ReviewQuote } from "./review-quote";
@@ -22,7 +23,6 @@ function Avatar({ name, tone }: { name: string; tone: keyof typeof tones }) {
   );
 }
 
-const GOOGLE_MAPS_URL = "https://maps.app.goo.gl/QDKitZPBPtDkFuzT7";
 const toneOrder = ["navy", "gold", "sand"] as const;
 
 export async function Reviews() {
@@ -55,7 +55,7 @@ export async function Reviews() {
             What businesses, professionals and NRIs say about working with us.
           </p>
         </div>
-        <a href={GOOGLE_MAPS_URL} target="_blank" rel="noopener noreferrer" className="flex items-center gap-4 rounded-lg border border-navy/10 bg-white px-6 py-4">
+        <a href={firm.mapsUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-4 rounded-lg border border-navy/10 bg-white px-6 py-4">
           <span className="font-serif text-4xl font-bold leading-none">{score ? score.rating.toFixed(1) : "[4.x]"}</span>
           <span className="flex flex-col gap-1 text-[13px] text-slate-body">
             <span role="img" aria-label={score ? `Rated ${score.rating.toFixed(1)} out of 5` : "Rating"} className="tracking-widest text-gold">★★★★★</span>
