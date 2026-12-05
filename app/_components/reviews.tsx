@@ -58,7 +58,7 @@ export async function Reviews() {
         <a href={GOOGLE_MAPS_URL} target="_blank" rel="noopener noreferrer" className="flex items-center gap-4 rounded-lg border border-navy/10 bg-white px-6 py-4">
           <span className="font-serif text-4xl font-bold leading-none">{score ? score.rating.toFixed(1) : "[4.x]"}</span>
           <span className="flex flex-col gap-1 text-[13px] text-slate-body">
-            <span aria-hidden="true" className="tracking-widest text-gold">★★★★★</span>
+            <span role="img" aria-label={score ? `Rated ${score.rating.toFixed(1)} out of 5` : "Rating"} className="tracking-widest text-gold">★★★★★</span>
             <span>{score ? score.label : "on Google Reviews"} · {score ? score.count : "[n]"} review{score?.count === 1 ? "" : "s"}</span>
           </span>
         </a>
@@ -81,7 +81,7 @@ export async function Reviews() {
             <div className="mt-auto flex items-center gap-3 border-t border-navy/10 pt-5">
               <Avatar name={r.name} tone={r.tone} />
               <span className="flex flex-col gap-0.5">
-                <span className="text-sm font-bold">{r.name}</span>
+                <cite className="text-sm font-bold not-italic">{r.name}</cite>
                 <span className="text-[13px] text-slate-body">{r.meta}</span>
               </span>
             </div>

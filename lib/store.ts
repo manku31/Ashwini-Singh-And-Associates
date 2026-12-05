@@ -95,6 +95,14 @@ export async function publishedReviews() {
   return storedReviews();
 }
 
+/** Average rating, count and newest date of the published reviews, or null when there are none. */
+export async function reviewSummary() {
+  const all = await publishedReviews();
+  if (all.length === 0) return null;
+  const avg = all.reduce((n, r) => n + r.rating, 0) / all.length;
+  return { rating: Math.round(avg * 10) / 10, count: all.length, latest: all[0].createdAt };
+}
+
 export const addReview = (r: ReviewInput) => db.review.create({ data: r });
 
 export const patchReview = (id: string, r: ReviewInput) => db.review.updateMany({ where: { id }, data: r });

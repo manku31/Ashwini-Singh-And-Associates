@@ -1,14 +1,15 @@
 import type { MetadataRoute } from "next";
 import { getAllPosts } from "@/lib/posts";
 import { absUrl } from "@/lib/seo";
+import { reviewSummary } from "@/lib/store";
 import { services } from "./data";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const posts = await getAllPosts();
+  const [posts, reviews] = await Promise.all([getAllPosts(), reviewSummary()]);
   const latestPost = posts.map((p) => p.date).sort().at(-1);
 
   const pages: MetadataRoute.Sitemap = [
-    { url: absUrl("/"), changeFrequency: "weekly", priority: 1 },
+    { url: absUrl("/"), lastModified: reviews?.latest, changeFrequency: "weekly", priority: 1 },
     { url: absUrl("/about"), changeFrequency: "monthly", priority: 0.8 },
     { url: absUrl("/services"), changeFrequency: "monthly", priority: 0.9 },
     { url: absUrl("/contact"), changeFrequency: "yearly", priority: 0.8 },
