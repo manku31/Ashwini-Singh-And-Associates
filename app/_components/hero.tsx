@@ -60,7 +60,7 @@ export function Hero() {
               <span aria-hidden="true" className="absolute inset-y-0 left-0 w-1 bg-gold" />
               <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-gold-light">Founder</p>
               <p className="mt-1 font-serif text-lg font-medium leading-tight sm:text-xl">Ashwini Santosh Singh</p>
-              <p className="mt-1 text-xs tracking-wide text-white/75">ACP · LLB · B.Com</p>
+              <p className="mt-1 text-xs tracking-wide text-white/75">ACA · LLB · B.Com</p>
             </div>
           </div>
         </div>

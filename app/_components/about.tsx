@@ -41,7 +41,7 @@ export function About({ showMore = true }: { showMore?: boolean }) {
             <span className="flex flex-col">
               <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-gold-ink">Founder</span>
               <span className="mt-1 font-serif text-3xl font-medium italic leading-tight">Ashwini Santosh Singh</span>
-              <span className="mt-1.5 text-[13px] text-slate-body">ACP · LLB · B.Com</span>
+              <span className="mt-1.5 text-[13px] text-slate-body">ACA · LLB · B.Com</span>
             </span>
           </div>
           <ul className="mt-9 grid gap-6 sm:grid-cols-3">
