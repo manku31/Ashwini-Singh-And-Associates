@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { services, whyUs, type IconName } from "../data";
+import { ComingSoonBadge } from "./coming-soon-badge";
 import { Arrow } from "./hero";
 import { ShowMore } from "./show-more";
 
@@ -10,6 +11,7 @@ const icons: Record<IconName, React.ReactNode> = {
   gst: (<><path d="M4 7h16v12H4z" /><path d="M4 11h16" /><path d="M8 15h3" /><path d="M9 7V5h6v2" /></>),
   law: (<><path d="M3 21h18" /><path d="M5 21V9l7-5 7 5v12" /><path d="M9 21v-6h6v6" /></>),
   cfo: (<><circle cx="12" cy="12" r="8.5" /><path d="M12 7v5l3.5 2" /></>),
+  global: (<><circle cx="12" cy="12" r="8.5" /><path d="M3.5 12h17" /><path d="M12 3.5c2.4 2.3 3.6 5.1 3.6 8.5s-1.2 6.2-3.6 8.5c-2.4-2.3-3.6-5.1-3.6-8.5s1.2-6.2 3.6-8.5z" /></>),
 };
 
 export function Services({ showAll = true, limit }: { showAll?: boolean; limit?: number }) {
@@ -50,6 +52,7 @@ export function Services({ showAll = true, limit }: { showAll?: boolean; limit?:
                     {icons[s.icon]}
                   </svg>
                 </span>
+                {s.comingSoon && <ComingSoonBadge className="absolute right-6 top-8 sm:right-8 sm:top-9" />}
                 <h3 className="text-xl font-bold">{s.title}</h3>
                 <p className="text-[15px] leading-relaxed text-slate-body">{s.text}</p>
                 <ul className="flex flex-col gap-2.5 border-t border-navy/10 pt-[18px] text-sm">
@@ -58,7 +61,7 @@ export function Services({ showAll = true, limit }: { showAll?: boolean; limit?:
                   ))}
                 </ul>
                 <Link href={`/services/${s.slug}`} className="mt-auto inline-flex items-center gap-2 pt-2 text-sm font-semibold after:absolute after:inset-0 after:content-['']">
-                  Learn more <Arrow size={14} stroke="#9C8047" />
+                  {s.comingSoon ? "Get notified" : "Learn more"} <Arrow size={14} stroke="#9C8047" />
                 </Link>
               </article>
             ))}

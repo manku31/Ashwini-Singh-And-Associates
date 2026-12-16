@@ -21,9 +21,9 @@ export const values = [
   { n: "03", title: "Clarity, not jargon", text: "Plain-language reporting you can act on." },
 ];
 
-export type IconName = "audit" | "tax" | "finance" | "gst" | "law" | "cfo";
+export type IconName = "audit" | "tax" | "finance" | "gst" | "law" | "cfo" | "global";
 
-export const services: { slug: string; icon: IconName; title: string; text: string; points: string[] }[] = [
+export const services: { slug: string; icon: IconName; title: string; text: string; points: string[]; comingSoon?: boolean }[] = [
   {
     icon: "audit",
     slug: "audit-assurance",
@@ -65,6 +65,14 @@ export const services: { slug: string; icon: IconName; title: string; text: stri
     title: "Virtual CFO & Advisory",
     text: "Senior finance leadership on demand, without a full-time hire.",
     points: ["Bookkeeping & MIS reports", "Budgeting & cash-flow", "Board & investor reporting"],
+  },
+  {
+    icon: "global",
+    slug: "outsourcing-uk-accounting-tax",
+    comingSoon: true,
+    title: "Outsourcing UK Accounting & Tax Services",
+    text: "A dedicated offshore team for UK practices and businesses — bookkeeping to year-end, delivered accurately and on time.",
+    points: ["Bookkeeping, VAT & payroll", "Management & year-end accounts", "Self-assessment tax returns"],
   },
 ];
 
@@ -134,7 +142,18 @@ export const reviews = [
 ] as const;
 
 /** Longer copy for each /services/[slug] page. Written for this site — review before publishing. */
-export const serviceDetails: Record<string, { intro: string; includes: string[]; whoFor: string[] }> = {
+export const serviceDetails: Record<
+  string,
+  {
+    intro: string;
+    includes: string[];
+    whoFor: string[];
+    /** Country for the Service schema; defaults to India. */
+    areaServed?: string;
+    /** Optional bordered chip boxes shown under "What is included". */
+    highlights?: { title: string; text: string; items: string[] }[];
+  }
+> = {
   "audit-assurance": {
     intro: "An independent audit gives lenders, investors and regulators confidence in your financial statements — and gives you a clear view of where your controls are strong and where they are not.",
     includes: ["Statutory audit of companies and LLPs", "Tax audit under Section 44AB", "Internal audit and process reviews", "Stock audits", "Transfer pricing audit report under Section 92E", "Management letters with practical recommendations"],
@@ -164,6 +183,19 @@ export const serviceDetails: Record<string, { intro: string; includes: string[];
     intro: "Senior finance leadership without a full-time hire. We act as your outsourced finance team — planning, reporting and advising on the decisions that shape the business.",
     includes: ["Monthly MIS and management reporting", "Budgeting and cash-flow forecasting", "Board and investor reporting", "Working-capital and cost control", "Accounting-system and process setup", "Regular strategy and review calls"],
     whoFor: ["Founders & SMEs", "Scaling startups", "Owner-managed businesses", "Companies preparing to raise funds"],
+  },
+  "outsourcing-uk-accounting-tax": {
+    intro: "We work as an extension of your UK practice or finance team. Our accountants handle day-to-day accounting and tax work with accuracy and care, so you gain capacity without adding headcount and can stay focused on your clients and core operations.",
+    includes: ["Dedicated outsourced accountants for UK practices", "Bookkeeping and bank reconciliations", "VAT returns under Making Tax Digital", "Payroll processing", "Management and year-end accounts", "Self-assessment and corporation-tax computations"],
+    whoFor: ["UK accountancy practices", "Sole traders", "Partnerships", "Limited companies"],
+    areaServed: "United Kingdom",
+    highlights: [
+      {
+        title: "Core accountancy services",
+        text: "For sole traders, partnerships and limited companies, our core work covers:",
+        items: ["Bookkeeping", "VAT", "Management Accounts", "Payroll", "Year-End Finalisations", "Self-Assessment Taxation"],
+      },
+    ],
   },
 };
 

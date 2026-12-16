@@ -4,11 +4,12 @@ import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { nav, services } from "../data";
+import { ComingSoonBadge } from "./coming-soon-badge";
 
 /** Nav items that open a dropdown on hover/focus. */
-const menus: Record<string, { links: { label: string; href: string }[]; viewAll: string; width: string }> = {
+const menus: Record<string, { links: { label: string; href: string; soon?: boolean }[]; viewAll: string; width: string }> = {
   "/services": {
-    links: services.map((s) => ({ label: s.title, href: `/services/${s.slug}` })),
+    links: services.map((s) => ({ label: s.title, href: `/services/${s.slug}`, soon: s.comingSoon })),
     viewAll: "View all services →",
     width: "w-[300px]",
   },
@@ -72,6 +73,7 @@ export function NavLinks() {
                       className="flex items-center justify-between gap-3 px-5 py-2.5 text-[14px] text-navy transition-colors hover:bg-cream hover:text-gold-ink"
                     >
                       {l.label}
+                      {l.soon && <ComingSoonBadge size="sm" />}
                     </Link>
                   </li>
                 ))}

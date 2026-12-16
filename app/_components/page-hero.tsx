@@ -6,11 +6,14 @@ export function PageHero({
   title,
   text,
   crumbs = [],
+  badge,
 }: {
   eyebrow: string;
   title: React.ReactNode;
   text?: React.ReactNode;
   crumbs?: { label: string; href?: string }[];
+  /** Optional pill shown beside the eyebrow, e.g. a "Coming soon" badge. */
+  badge?: React.ReactNode;
 }) {
   return (
     <section className="relative overflow-hidden border-b border-navy/10 bg-sand">
@@ -24,7 +27,14 @@ export function PageHero({
             </span>
           ))}
         </nav>
-        <p className="eyebrow mb-6">{eyebrow}</p>
+        {badge ? (
+          <div className="mb-6 flex flex-wrap items-center gap-4">
+            <p className="eyebrow">{eyebrow}</p>
+            {badge}
+          </div>
+        ) : (
+          <p className="eyebrow mb-6">{eyebrow}</p>
+        )}
         <h1 className="max-w-3xl font-serif text-4xl font-bold leading-[1.1] sm:text-5xl lg:text-[56px]">{title}</h1>
         {text &&
           (typeof text === "string" ? (

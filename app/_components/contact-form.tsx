@@ -10,6 +10,7 @@ const serviceOptions = [
   "Corporate Finance",
   "Company Law & Compliance",
   "Virtual CFO & Advisory",
+  "Outsourcing UK Accounting & Tax (coming soon)",
   "Other",
 ];
 

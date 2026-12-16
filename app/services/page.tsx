@@ -8,7 +8,7 @@ import { Services } from "../_components/services";
 export const metadata: Metadata = pageMeta({
   title: "Services",
   description:
-    "Audit, income tax, GST, company law, corporate finance and Virtual CFO services from one Chartered Accountancy firm in Thane, for clients across India.",
+    "Audit, income tax, GST, company law, corporate finance, Virtual CFO and outsourced UK accounting services from one Chartered Accountancy firm in Thane.",
   path: "/services",
 });
 
